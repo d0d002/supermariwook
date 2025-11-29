@@ -1,0 +1,276 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  background-color: #000;
+}
+
+/* 전체 게임 박스 (블랙 레터박스 + 16:9 내부 씬) */
+.game-root {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene {
+  position: relative;
+  width: min(100vw, 1280px);
+  height: calc(min(100vw, 1280px) * 9 / 16);
+  max-height: 100vh;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* 모든 배경 공통: 이미지 비율 유지(확대 X, 잘림 X) */
+.scene-background {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 텍스트·버튼 오버레이 공통 */
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px 56px;
+}
+
+/* HUD (상단 여행경비/타입) */
+.hud {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.hud-pill {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* 버튼 공통 */
+.button-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.small-button {
+  border-radius: 999px;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s;
+}
+
+.primary-button {
+  background-color: #ffffff;
+  color: #222;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.secondary-button {
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.secondary-button:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.small-button {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+}
+.small-button:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* --- 챕터1 채팅 로그 전용 스타일 (중앙 정렬 적용됨) --- */
+
+.chatlog-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 56px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #fff;
+}
+
+.chatlog-description {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  /* 설명 문구 중앙 정렬 */
+  align-self: center;
+  text-align: center;
+  max-width: 90%;
+}
+
+.chatlog-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+  /* 리스트 아이템 중앙 정렬 */
+  align-items: center;
+  width: 100%;
+}
+
+.chatlog-message-list::-webkit-scrollbar {
+  width: 4px;
+}
+.chatlog-message-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.chatlog-message {
+  /* 버튼 중앙 배치 */
+  align-self: center;
+  width: 100%;
+  max-width: 400px;
+  
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 15px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  
+  /* 텍스트 중앙 정렬 */
+  text-align: center;
+  color: #fff;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.chatlog-message:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.chatlog-message.travel {
+  background: rgba(100, 180, 255, 0.25);
+  border-color: rgba(100, 180, 255, 0.5);
+}
+
+.chatlog-message.selected {
+  background: rgba(50, 150, 255, 0.9);
+  border-color: #fff;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-weight: bold;
+  z-index: 10;
+}
+
+.chatlog-message.dimmed {
+  opacity: 0.5;
+  filter: grayscale(80%);
+  transform: scale(0.98);
+}
+
+.chatlog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+.timer {
+  font-size: 14px;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 배틀 장면 공통 --- */
+
+.battle-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 80px 80px;
+}
+
+.battle-sprite {
+  height: 45%;
+  image-rendering: pixelated;
+}
+
+.hp-row {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+}
+
+.hp-pill {
+  min-width: 120px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.battle-dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+}
